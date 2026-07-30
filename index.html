@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ZenTasks — Professional To-Do</title>
+
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet" />
+
+    <!-- Font Awesome 6 (Free) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
+
+    <!-- Custom Styles -->
+    <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+    <!-- ===== AUTH PAGE ===== -->
+    <div id="authPage">
+        <div class="auth-container">
+            <div class="auth-header">
+                <h2><i class="fas fa-check-double"></i> ZenTasks</h2>
+                <p>Sign in to your account or create one</p>
+            </div>
+
+            <div class="auth-tabs">
+                <button class="auth-tab active" data-tab="login">Login</button>
+                <button class="auth-tab" data-tab="register">Register</button>
+            </div>
+
+            <div id="authError" class="auth-error"></div>
+
+            <!-- Login Form -->
+            <form id="loginForm" class="auth-form active">
+                <input type="email" id="loginEmail" placeholder="Email address" required />
+                <input type="password" id="loginPassword" placeholder="Password" required />
+                <button type="submit" class="btn-primary">
+                    <i class="fas fa-sign-in-alt"></i> Login
+                </button>
+            </form>
+
+            <!-- Register Form -->
+            <form id="registerForm" class="auth-form">
+                <input type="text" id="registerName" placeholder="Full name" required />
+                <input type="email" id="registerEmail" placeholder="Email address" required />
+                <input type="password" id="registerPassword" placeholder="Password" required />
+                <button type="submit" class="btn-primary">
+                    <i class="fas fa-user-plus"></i> Register
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- ===== APP PAGE ===== -->
+    <div id="appPage" class="hidden">
+        <!-- ===== APP ===== -->
+        <main class="app" id="app" role="main">
+
+            <!-- Header -->
+            <header class="app-header">
+                <div class="header-left">
+                    <h1 class="app-title">
+                        <i class="fas fa-check-double"></i> ZenTasks
+                    </h1>
+                    <span class="app-subtitle">
+                        <i class="fas fa-sparkles"></i> Stay focused, stay productive
+                    </span>
+                </div>
+                <div class="header-actions">
+                    <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme">
+                        <i class="fas fa-moon"></i>
+                    </button>
+                </div>
+            </header>
+
+            <!-- Profile Section -->
+            <div class="profile-section" id="profileSection">
+                <div class="profile-avatar" id="profileAvatar">U</div>
+                <div class="profile-info">
+                    <div class="profile-name" id="profileName">User</div>
+                    <div class="profile-email" id="profileEmail">user@email.com</div>
+                </div>
+                <button class="logout-btn" id="logoutBtn">
+                    <i class="fas fa-sign-out-alt"></i> Logout
+                </button>
+            </div>
+
+            <!-- Quote -->
+            <div class="quote-bar" id="quoteBar">
+                <i class="fas fa-quote-left"></i>
+                <span class="quote-text" id="quoteText">The secret of getting ahead is getting started.</span>
+                <span class="quote-author" id="quoteAuthor">— Mark Twain</span>
+            </div>
+
+            <!-- Stats -->
+            <section class="stats-row" aria-label="Task statistics">
+                <div class="stat-card">
+                    <div class="stat-number total" id="totalTasks">0</div>
+                    <div class="stat-label">Total</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number completed" id="completedTasks">0</div>
+                    <div class="stat-label">Done</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number pending" id="pendingTasks">0</div>
+                    <div class="stat-label">Pending</div>
+                </div>
+            </section>
+
+            <!-- Progress -->
+            <div class="progress-wrapper">
+                <div class="progress-track">
+                    <div class="progress-fill" id="progressFill" style="width:0%"></div>
+                </div>
+                <span class="progress-text" id="progressText">0%</span>
+            </div>
+
+            <!-- Toolbar -->
+            <div class="toolbar">
+                <div class="search-wrap">
+                    <i class="fas fa-search"></i>
+                    <input type="text" id="searchInput" placeholder="Search tasks..." aria-label="Search tasks" />
+                </div>
+                <div class="filter-group" role="group" aria-label="Filter tasks">
+                    <button class="filter-btn active" data-filter="all">All</button>
+                    <button class="filter-btn" data-filter="active">Active</button>
+                    <button class="filter-btn" data-filter="completed">Done</button>
+                </div>
+            </div>
+
+            <!-- Task List -->
+            <section class="task-list" id="taskList" aria-label="Task list">
+                <!-- Tasks rendered by JS -->
+            </section>
+
+            <!-- Add Task Area -->
+            <div class="add-task-area">
+                <button class="btn-primary" id="addTaskBtn">
+                    <i class="fas fa-plus"></i> Add Task
+                </button>
+                <button class="btn-secondary btn-danger" id="clearCompletedBtn">
+                    <i class="fas fa-check-double"></i> Clear Done
+                </button>
+            </div>
+
+        </main>
+    </div>
+
+    <!-- ===== MODAL ===== -->
+    <div class="modal-overlay" id="modalOverlay" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+        <div class="modal">
+            <div class="modal-header">
+                <h2 id="modalTitle">Add Task</h2>
+                <button class="modal-close" id="modalClose" aria-label="Close modal">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <form class="modal-form" id="taskForm" novalidate>
+                <div class="form-group">
+                    <label for="taskTitleInput">Task Title</label>
+                    <input type="text" id="taskTitleInput" placeholder="What do you need to do?" required />
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="taskCategoryInput">Category</label>
+                        <select id="taskCategoryInput">
+                            <option value="work">Work</option>
+                            <option value="study">Study</option>
+                            <option value="personal" selected>Personal</option>
+                            <option value="shopping">Shopping</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="taskPriorityInput">Priority</label>
+                        <select id="taskPriorityInput">
+                            <option value="low">Low</option>
+                            <option value="medium" selected>Medium</option>
+                            <option value="high">High</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="taskDueInput">Due Date</label>
+                        <input type="date" id="taskDueInput" />
+                    </div>
+                    <div class="form-group">
+                        <label for="taskTimeInput">Due Time</label>
+                        <input type="time" id="taskTimeInput" />
+                    </div>
+                </div>
+                <div class="modal-actions">
+                    <button type="button" class="btn-secondary" id="modalCancelBtn">Cancel</button>
+                    <button type="submit" class="btn-primary" id="modalSubmitBtn">
+                        <i class="fas fa-plus"></i> <span id="modalSubmitText">Add Task</span>
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- ===== TOAST CONTAINER ===== -->
+    <div class="toast-container" id="toastContainer" aria-live="polite"></div>
+
+    <!-- ===== JAVASCRIPT ===== -->
+    <script src="script.js"></script>
+</body>
+</html>
